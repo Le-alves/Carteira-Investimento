@@ -1,0 +1,114 @@
+### Investment Portfolio API - Tests
+### CSI607 - Sistemas WEB II
+### Base URL: http://localhost:8082
+
+###
+# 1. Cadastrar um novo ativo - Ação
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "TESTE",
+  "quantity": 15,
+  "purchasePrice": 19.68,
+  "purchaseDate": "2025-07-31"
+}
+
+###
+# 2. Cadastrar um novo ativo - Criptomoeda
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "CRIPTO",
+  "symbol": "BTC",
+  "quantity": 0.5,
+  "purchasePrice": 45000.00,
+  "purchaseDate": "2025-08-01"
+}
+
+###
+# 3. Cadastrar um novo ativo - Fundo
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "FUNDO",
+  "symbol": "HASH11",
+  "quantity": 45,
+  "purchasePrice": 45.72,
+  "purchaseDate": "2025-09-06"
+}
+
+###
+# 4. Listar todos os ativos da carteira
+GET http://localhost:8080/investments
+
+###
+# 5. Filtrar ativos por tipo - Ações
+GET http://localhost:8080/investments?type=ACAO
+
+###
+# 6. Filtrar ativos por tipo - Criptomoedas
+GET http://localhost:8080/investments?type=CRIPTO
+
+###
+# 7. Atualizar um ativo (substitua {id} pelo ID real)
+PUT http://localhost:8080/investments/041bed00-91f8-4997-99a6-11e591cef690
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "BBAS3",
+  "quantity": 150,
+  "purchasePrice": 50.50,
+  "purchaseDate": "2025-07-31"
+}
+
+###
+# 8. Remover um ativo (substitua {id} pelo ID real)
+DELETE http://localhost:8080/investments/364c8bd8-2a31-4630-846a-780356688d1a
+
+###
+# 9. Resumo da carteira
+GET http://localhost:8080/investments/summary
+
+###
+# 10. Teste com dados inválidos - Quantidade negativa
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "INVALID",
+  "quantity": -10,
+  "purchasePrice": 19.68,
+  "purchaseDate": "2025-07-31"
+}
+
+###
+# 11. Teste com dados inválidos - Preço negativo
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "INVALID",
+  "quantity": 100,
+  "purchasePrice": -5.00,
+  "purchaseDate": "2025-07-31"
+}
+
+###
+# 12. Teste com dados inválidos - Data futura
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "FUTURE",
+  "quantity": 100,
+  "purchasePrice": 19.68,
+  "purchaseDate": "2030-01-01"
+}

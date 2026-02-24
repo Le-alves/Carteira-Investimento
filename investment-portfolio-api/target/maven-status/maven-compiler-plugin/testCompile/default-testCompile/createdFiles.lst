@@ -1,0 +1,7 @@
+br\edu\ufop\web\investments\service\InvestmentServiceMarketPriceTest.class
+br\edu\ufop\web\investments\controller\InvestmentControllerMarketPriceIntegrationTest.class
+br\edu\ufop\web\investments\entity\InvestmentEntityProfitLossTest.class
+br\edu\ufop\web\investments\controller\InvestmentControllerIntegrationTest.class
+br\com\ford\investment\service\impl\InvestmentServiceTest.class
+br\edu\ufop\web\investments\repository\IInvestmentRepositoryProfitLossTest.class
+br\com\ford\investment\core\repository\IInvestmentRepositoryTest.class

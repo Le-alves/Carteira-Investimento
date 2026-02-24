@@ -1,0 +1,101 @@
+### Investment Portfolio API - Profit/Loss Calculation Tests
+### Teste das funcionalidades de cálculo de lucro/prejuízo
+
+### 1. Health Check
+GET http://localhost:8080/investments/health
+Content-Type: application/json
+
+###
+
+### 2. Criar investimento - AÇÃO PETR4
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "ACAO",
+  "symbol": "PETR4",
+  "quantity": 100,
+  "purchasePrice": 25.50,
+  "purchaseDate": "2025-01-15"
+}
+
+###
+
+### 3. Criar investimento - CRIPTO BITCOIN  
+POST http://localhost:8080/investments
+Content-Type: application/json
+
+{
+  "type": "CRIPTO",
+  "symbol": "BTC",
+  "quantity": 0.5,
+  "purchasePrice": 200000.00,
+  "purchaseDate": "2025-01-10"
+}
+
+###
+
+### 4. Listar investimentos (sem preços atuais - lucro/prejuízo = 0)
+GET http://localhost:8080/investments
+Content-Type: application/json
+
+###
+
+### 5. Resumo da carteira inicial (sem preços de mercado)
+GET http://localhost:8080/investments/summary
+Content-Type: application/json
+
+###
+
+### 6. Atualizar preço de mercado - PETR4 com lucro
+# Substitua {investment-id} pelo ID retornado na criação da PETR4
+PATCH http://localhost:8080/investments/808b973f-917d-4f94-aff6-f1f1b7a9c2d4/market-price
+Content-Type: application/json
+
+{
+  "currentPrice": 28.75
+}
+
+###
+
+### 7. Atualizar preço de mercado - BTC com prejuízo  
+# Substitua {investment-id} pelo ID retornado na criação do BTC
+PATCH http://localhost:8080/investments/1645ba43-7216-4555-818c-a598e7c803de/market-price
+Content-Type: application/json
+
+{
+  "currentPrice": 180000.00
+}
+
+###
+
+### 8. Listar investimentos (com preços atuais e cálculos de lucro/prejuízo)
+GET http://localhost:8080/investments
+Content-Type: application/json
+
+###
+
+### 9. Resumo da carteira com lucro/prejuízo calculado
+GET http://localhost:8080/investments/summary
+Content-Type: application/json
+
+###
+
+### 10. Filtrar por tipo - Ações
+GET http://localhost:8080/investments?type=ACAO
+Content-Type: application/json
+
+###
+
+### 11. Filtrar por tipo - Criptomoedas  
+GET http://localhost:8080/investments?type=CRIPTO
+Content-Type: application/json
+
+###
+
+
+### 12. Resumo final da carteira
+GET http://localhost:8080/investments/summary
+Content-Type: application/json
+
+###

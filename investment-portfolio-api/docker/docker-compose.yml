@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  investment-portfolio-db:
+    image: postgres:17.6
+    container_name: investment-portfolio-database
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_PASSWORD=portfolio_password
+      - POSTGRES_USER=portfolio_user
+      - POSTGRES_DB=investment_portfolio_db
+    volumes:
+      - ./init-database.sql:/docker-entrypoint-initdb.d/init-database.sql
+      - investment_portfolio_data:/var/lib/postgresql/data
+    networks:
+      - investment-portfolio-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio_user -d investment_portfolio_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  investment_portfolio_data:
+    driver: local
+
+networks:
+  investment-portfolio-network:
+    driver: bridge
